@@ -1,0 +1,12 @@
+services:
+  api:
+    build: ./service
+    environment:
+      POSTGRES_DSN: ${POSTGRES_DSN:?Set POSTGRES_DSN in your .env file}
+    networks:
+      - project2
+
+networks:
+  project2:
+    external: true
+    name: project2-spark_default
