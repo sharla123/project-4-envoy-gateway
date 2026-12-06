@@ -14,6 +14,17 @@ services:
     volumes:
       - ./envoy/sidecar-1.yaml:/etc/envoy/envoy.yaml:ro
 
+  gateway:
+    image: envoyproxy/envoy:v1.31.9
+    depends_on:
+      - sidecar
+    ports:
+      - "127.0.0.1:10000:10000"
+    volumes:
+      - ./envoy/gateway.yaml:/etc/envoy/envoy.yaml:ro
+    networks:
+      - project2
+
 networks:
   project2:
     external: true
