@@ -1,10 +1,13 @@
 import asyncio
 import os
+import re
 from contextlib import asynccontextmanager
 from urllib.parse import urlparse
 
 import asyncpg
 from fastapi import FastAPI, HTTPException, Request
+from pydantic import BaseModel
+
 
 
 @asynccontextmanager
@@ -79,3 +82,28 @@ async def table_schema(name: str, request: Request):
         raise HTTPException(status_code=404, detail="Table not found")
 
     return {"table": name, "columns": [dict(row) for row in rows]}
+
+class QueryRequest(BaseModel):
+    sql: str
+
+
+@app.post("/api/query")
+async def run_query(query: QueryRequest, request: Request):
+    sql = query.sql.strip()
+
+    if not re.match(r"SELECT\b", sql, re.IGNORECASE):
+        raise HTTPException(status_code=400, detail="Only SELECT queries are allowed")
+
+    pool = request.app.state.db_pool
+    try:
+        async with pool.acquire(timeout=3) as connection:
+            async with connection.transaction(readonly=True):
+                rows = await connection.fetch(sql, timeout=3)
+    except asyncio.TimeoutError:
+        raise HTTPException(status_code=504, detail="The query timed out")
+    except (asyncpg.PostgresConnectionError, OSError):
+        raise HTTPException(status_code=503, detail="PostgreSQL is unavailable")
+    except asyncpg.PostgresError:
+        raise HTTPException(status_code=400, detail="PostgreSQL rejected the query")
+
+    return {"rows": [dict(row) for row in rows]}
