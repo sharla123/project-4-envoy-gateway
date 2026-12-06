@@ -5,6 +5,14 @@ services:
       POSTGRES_DSN: ${POSTGRES_DSN:?Set POSTGRES_DSN in your .env file}
     networks:
       - project2
+    ports:
+      - "127.0.0.1:15001:15001"
+
+  sidecar:
+    image: envoyproxy/envoy:v1.31.9
+    network_mode: "service:api"
+    volumes:
+      - ./envoy/sidecar-1.yaml:/etc/envoy/envoy.yaml:ro
 
 networks:
   project2:
