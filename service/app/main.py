@@ -1,12 +1,16 @@
 import asyncio
+import logging
 import os
 import re
 from contextlib import asynccontextmanager
 from urllib.parse import urlparse
+from uuid import uuid4
 
 import asyncpg
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
 from pydantic import BaseModel
+
+from .spark_jobs import run_sample_job
 
 
 
@@ -122,3 +126,36 @@ async def slow_response(seconds: float = Query(1, ge=0)):
 @app.get("/api/fail")
 async def fail_response(code: int = Query(500, ge=400, le=599)):
     raise HTTPException(status_code=code, detail="Test failure")
+
+jobs = {}
+spark_job_lock = asyncio.Lock()
+
+
+async def run_spark_job(job_id: str):
+    job = jobs[job_id]
+
+    async with spark_job_lock:
+        job["status"] = "running"
+        try:
+            row_count = await asyncio.to_thread(run_sample_job)
+        except Exception:
+            logging.exception("Spark job %s failed", job_id)
+            job["status"] = "failed"
+        else:
+            job["row_count"] = row_count
+            job["status"] = "completed"
+
+
+@app.post("/api/spark/jobs", status_code=202)
+async def submit_spark_job(background_tasks: BackgroundTasks):
+    job_id = str(uuid4())
+    jobs[job_id] = {"job_id": job_id, "status": "queued"}
+    background_tasks.add_task(run_spark_job, job_id)
+    return {"job_id": job_id, "status": "queued"}
+
+
+@app.get("/api/spark/jobs/{job_id}")
+async def get_spark_job(job_id: str):
+    if job_id not in jobs:
+        raise HTTPException(status_code=404, detail="Spark job not found")
+    return jobs[job_id]
