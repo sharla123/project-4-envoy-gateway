@@ -1,0 +1,10 @@
+﻿gateway-1  | {"status":200,"request_id":"82a0d2d4-5484-4dbf-93bb-730d81a2ccba","duration_ms":105,"path":"/api/tables?test=rate-1","upstream":"172.19.0.5:15001","flags":"-"}
+gateway-1  | {"flags":"-","upstream":"172.19.0.5:15001","status":200,"path":"/api/tables?test=rate-2","duration_ms":4,"request_id":"4dcf3606-35da-453b-b8d8-90e9e75a6098"}
+gateway-1  | {"upstream":"172.19.0.5:15001","duration_ms":4,"flags":"-","request_id":"af2fc526-1db6-4b8e-970b-6f6241d52782","path":"/api/tables?test=rate-3","status":200}
+gateway-1  | {"path":"/api/tables?test=rate-4","status":200,"request_id":"c2102b68-5c31-483a-9ee9-16638b71e861","upstream":"172.19.0.5:15001","flags":"-","duration_ms":5}
+gateway-1  | {"path":"/api/tables?test=rate-5","upstream":"172.19.0.5:15001","duration_ms":4,"flags":"-","status":200,"request_id":"caa8d010-73e3-4d91-9274-fa0035713a3c"}
+gateway-1  | {"upstream":null,"request_id":"2f215568-b77c-42b7-a3aa-7c90fd8fbc61","status":429,"path":"/api/tables?test=rate-6","duration_ms":0,"flags":"RL"}
+gateway-1  | {"upstream":null,"path":"/api/tables?test=rate-7","flags":"RL","request_id":"dbcb59f6-0150-4268-b49d-b0ae8eb9f8ee","status":429,"duration_ms":0}
+gateway-1  | {"flags":"RL","path":"/api/tables?test=rate-8","request_id":"580f63e7-524b-4bef-a2e2-1877319e0b57","upstream":null,"duration_ms":0,"status":429}
+gateway-1  | {"duration_ms":0,"path":"/api/tables?test=rate-9","flags":"RL","upstream":null,"request_id":"23d78000-9aed-419f-af84-58f92fc0e8ff","status":429}
+gateway-1  | {"flags":"-","duration_ms":6,"status":200,"path":"/api/tables?test=rate-10","upstream":"172.19.0.5:15001","request_id":"87ef4654-b8b8-4fd2-9953-3c64f4d88769"}
