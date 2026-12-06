@@ -61,3 +61,21 @@ async def list_tables(request: Request):
         """
     )
     return {"tables": [row["table_name"] for row in rows]}
+
+@app.get("/api/tables/{name}/schema")
+async def table_schema(name: str, request: Request):
+    rows = await request.app.state.db_pool.fetch(
+        """
+        SELECT column_name, data_type
+        FROM information_schema.columns
+        WHERE table_schema = 'public'
+          AND table_name = $1
+        ORDER BY ordinal_position
+        """,
+        name,
+    )
+
+    if not rows:
+        raise HTTPException(status_code=404, detail="Table not found")
+
+    return {"table": name, "columns": [dict(row) for row in rows]}
