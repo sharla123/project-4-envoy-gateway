@@ -21,7 +21,7 @@ static_resources:
                       domains: ["*"]
                       routes:
                         - match: { prefix: "/api/spark/jobs" }
-                          route: { cluster: backend_cluster, timeout: 20s }
+                          route: { cluster: spark_backend, timeout: 20s }
                         - match: { path: "/api/slow" }
                           route: { cluster: backend_cluster, timeout: 5s }
                         - match: { prefix: "/api/" }
@@ -66,6 +66,7 @@ static_resources:
   clusters:
     - name: backend_cluster
       type: STRICT_DNS
+      lb_policy: ROUND_ROBIN
       connect_timeout: 1s
       circuit_breakers:
         thresholds:
@@ -82,6 +83,20 @@ static_resources:
             path: /health
       load_assignment:
         cluster_name: backend_cluster
+        endpoints:
+          - lb_endpoints:
+              - endpoint:
+                  address:
+                    socket_address: { address: api, port_value: 15001 }
+              - endpoint:
+                  address:
+                    socket_address: { address: api2, port_value: 15002 }
+
+    - name: spark_backend
+      type: STRICT_DNS
+      connect_timeout: 1s
+      load_assignment:
+        cluster_name: spark_backend
         endpoints:
           - lb_endpoints:
               - endpoint:

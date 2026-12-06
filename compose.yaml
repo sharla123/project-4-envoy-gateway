@@ -1,8 +1,11 @@
 services:
   api:
+    image: project-4-envoy-gateway-api
     build: ./service
     environment:
       POSTGRES_DSN: ${POSTGRES_DSN:?Set POSTGRES_DSN in your .env file}
+      BACKEND_INSTANCE: instance-1
+      UVICORN_PORT: "8000"
     networks:
       - project2
     ports:
@@ -14,10 +17,29 @@ services:
     volumes:
       - ./envoy/sidecar-1.yaml:/etc/envoy/envoy.yaml:ro
 
+  api2:
+    image: project-4-envoy-gateway-api
+    pull_policy: never
+    environment:
+      POSTGRES_DSN: ${POSTGRES_DSN:?Set POSTGRES_DSN in your .env file}
+      BACKEND_INSTANCE: instance-2
+      UVICORN_PORT: "8001"
+    networks:
+      - project2
+    ports:
+      - "127.0.0.1:15002:15002"
+
+  sidecar2:
+    image: envoyproxy/envoy:v1.31.9
+    network_mode: "service:api2"
+    volumes:
+      - ./envoy/sidecar-2.yaml:/etc/envoy/envoy.yaml:ro
+
   gateway:
     image: envoyproxy/envoy:v1.31.9
     depends_on:
       - sidecar
+      - sidecar2
     ports:
       - "127.0.0.1:10000:10000"
     volumes:
