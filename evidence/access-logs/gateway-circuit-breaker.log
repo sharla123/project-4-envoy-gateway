@@ -1,0 +1,8 @@
+﻿gateway-1  | {"path":"/api/slow?seconds=2&test=breaker-5","flags":"UO","upstream":null,"request_id":"05b9d051-b3ee-4120-b0bf-9d05346246e0","duration_ms":1,"status":503}
+gateway-1  | {"path":"/api/slow?seconds=2&test=breaker-7","duration_ms":2,"upstream":null,"status":503,"request_id":"5fd93b7b-39f2-4fea-940d-573e108e926c","flags":"UO"}
+gateway-1  | {"flags":"UO","upstream":null,"request_id":"644ca879-77a0-4194-bd31-1742a08d25c8","path":"/api/slow?seconds=2&test=breaker-8","duration_ms":0,"status":503}
+gateway-1  | {"path":"/api/slow?seconds=2&test=breaker-3","duration_ms":2035,"flags":"-","upstream":"172.19.0.5:15001","request_id":"5c007753-37aa-45bf-b85e-3c484d4aa4b5","status":200}
+gateway-1  | {"request_id":"2b3e7ff4-b6d0-4479-82bb-db03c2b5d0df","flags":"-","status":200,"duration_ms":2086,"path":"/api/slow?seconds=2&test=breaker-1","upstream":"172.19.0.5:15001"}
+gateway-1  | {"request_id":"5e4054db-5fc5-4fd8-a43d-8926e7c7c96e","duration_ms":2079,"flags":"-","status":200,"path":"/api/slow?seconds=2&test=breaker-4","upstream":"172.19.0.5:15001"}
+gateway-1  | {"flags":"-","upstream":"172.19.0.5:15001","duration_ms":4086,"status":200,"path":"/api/slow?seconds=2&test=breaker-2","request_id":"a865db31-ed06-4562-a780-dcdb362ecde2"}
+gateway-1  | {"duration_ms":4085,"upstream":"172.19.0.5:15001","status":200,"request_id":"11f22b1c-9837-4d80-ab25-daa7a358b89c","flags":"-","path":"/api/slow?seconds=2&test=breaker-6"}

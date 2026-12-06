@@ -55,6 +55,12 @@ static_resources:
     - name: backend_cluster
       type: STRICT_DNS
       connect_timeout: 1s
+      circuit_breakers:
+        thresholds:
+          - priority: DEFAULT
+            max_connections: 2
+            max_pending_requests: 2
+            max_retries: 1
       health_checks:
         - timeout: 3s
           interval: 5s
