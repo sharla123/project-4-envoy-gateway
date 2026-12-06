@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from urllib.parse import urlparse
 
 import asyncpg
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from pydantic import BaseModel
 
 
@@ -24,6 +24,11 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(lifespan=lifespan)
+@app.middleware("http")
+async def add_instance_header(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["X-Backend-Instance"] = os.getenv("BACKEND_INSTANCE", "instance-1")
+    return response
 
 
 @app.get("/health")
@@ -107,3 +112,13 @@ async def run_query(query: QueryRequest, request: Request):
         raise HTTPException(status_code=400, detail="PostgreSQL rejected the query")
 
     return {"rows": [dict(row) for row in rows]}
+
+@app.get("/api/slow")
+async def slow_response(seconds: float = Query(1, ge=0)):
+    await asyncio.sleep(seconds)
+    return {"waited_seconds": seconds}
+
+
+@app.get("/api/fail")
+async def fail_response(code: int = Query(500, ge=400, le=599)):
+    raise HTTPException(status_code=code, detail="Test failure")

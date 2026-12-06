@@ -1,0 +1,2 @@
+﻿gateway-1  | {"request_id":"c31bb555-51ae-4240-a532-52bfe65ea8d8","upstream":"172.19.0.5:15001","flags":"UT","status":504,"path":"/api/slow?seconds=7","duration_ms":5002}
+gateway-1  | {"status":503,"duration_ms":6,"path":"/api/fail?code=503","upstream":"172.19.0.5:15001","flags":"-","request_id":"a70bef04-0b48-48cc-a8eb-f3d985faea1b"}
