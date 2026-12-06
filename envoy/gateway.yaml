@@ -20,8 +20,18 @@ static_resources:
                     - name: data_api
                       domains: ["*"]
                       routes:
-                        - match: { prefix: "/api/" }
+                        - match: { prefix: "/api/spark/jobs" }
+                          route: { cluster: backend_cluster, timeout: 20s }
+                        - match: { path: "/api/slow" }
                           route: { cluster: backend_cluster, timeout: 5s }
+                        - match: { prefix: "/api/" }
+                          route:
+                            cluster: backend_cluster
+                            timeout: 5s
+                            retry_policy:
+                              retry_on: "5xx,reset,connect-failure"
+                              num_retries: 1
+                              per_try_timeout: 2s
                         - match: { path: "/health" }
                           route: { cluster: backend_cluster, timeout: 5s }
                 http_filters:
