@@ -45,6 +45,13 @@ static_resources:
     - name: backend_cluster
       type: STRICT_DNS
       connect_timeout: 1s
+      health_checks:
+        - timeout: 3s
+          interval: 5s
+          unhealthy_threshold: 2
+          healthy_threshold: 2
+          http_health_check:
+            path: /health
       load_assignment:
         cluster_name: backend_cluster
         endpoints:

@@ -1,15 +1,17 @@
-from contextlib import asynccontextmanager
+import asyncio
 import os
+from contextlib import asynccontextmanager
+from urllib.parse import urlparse
 
 import asyncpg
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     app.state.db_pool = await asyncpg.create_pool(
         dsn=os.environ["POSTGRES_DSN"],
-        min_size=1,
+        min_size=0,
         max_size=5,
     )
     try:
@@ -19,6 +21,32 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(lifespan=lifespan)
+
+
+@app.get("/health")
+async def health(request: Request):
+    try:
+        await asyncio.wait_for(
+            request.app.state.db_pool.fetchval("SELECT 1"),
+            timeout=1,
+        )
+    except (asyncpg.PostgresError, OSError, asyncio.TimeoutError):
+        raise HTTPException(status_code=503, detail="PostgreSQL is unavailable")
+
+    spark_master = urlparse(
+        os.getenv("SPARK_MASTER", "spark://spark-master:7077")
+    )
+    try:
+        _, connection = await asyncio.wait_for(
+            asyncio.open_connection(spark_master.hostname, spark_master.port),
+            timeout=1,
+        )
+        connection.close()
+        await connection.wait_closed()
+    except (OSError, asyncio.TimeoutError):
+        raise HTTPException(status_code=503, detail="Spark master is unavailable")
+
+    return {"status": "healthy"}
 
 
 @app.get("/api/tables")
