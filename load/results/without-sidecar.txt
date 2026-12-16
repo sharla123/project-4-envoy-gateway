@@ -1,0 +1,46 @@
+﻿
+Summary:
+  Total:	25.0058 secs
+  Slowest:	0.0097 secs
+  Fastest:	0.0037 secs
+  Average:	0.0050 secs
+  Requests/sec:	3.9991
+  
+  Total data:	44900 bytes
+  Size/request:	449 bytes
+
+Response time histogram:
+  0.004 [1]	|Γûá
+  0.004 [35]	|ΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûá
+  0.005 [23]	|ΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûá
+  0.006 [17]	|ΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûá
+  0.006 [10]	|ΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûá
+  0.007 [7]	|ΓûáΓûáΓûáΓûáΓûáΓûáΓûáΓûá
+  0.007 [3]	|ΓûáΓûáΓûá
+  0.008 [1]	|Γûá
+  0.009 [1]	|Γûá
+  0.009 [0]	|
+  0.010 [2]	|ΓûáΓûá
+
+
+Latency distribution:
+  10%% in 0.0039 secs
+  25%% in 0.0042 secs
+  50%% in 0.0046 secs
+  75%% in 0.0055 secs
+  90%% in 0.0066 secs
+  95%% in 0.0071 secs
+  99%% in 0.0097 secs
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0000 secs, 0.0000 secs, 0.0007 secs
+  DNS-lookup:	0.0000 secs, 0.0000 secs, 0.0000 secs
+  req write:	0.0001 secs, 0.0000 secs, 0.0002 secs
+  resp wait:	0.0047 secs, 0.0035 secs, 0.0094 secs
+  resp read:	0.0001 secs, 0.0001 secs, 0.0006 secs
+
+Status code distribution:
+  [200]	100 responses
+
+
+
