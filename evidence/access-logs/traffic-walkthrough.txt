@@ -1,0 +1,6 @@
+﻿Before: cluster.backend_cluster.upstream_rq_total: 1
+HTTP 200, total 0.195217s
+After: cluster.backend_cluster.upstream_rq_total: 2
+api-1  | INFO:     172.19.0.1:0 - "GET /api/tables?evidence=walkthrough-20261217-221823 HTTP/1.1" 200 OK
+gateway-1  | {"duration_ms":172,"request_id":"3a6aada2-4d7c-481d-ac67-efa329d9cb91","path":"/api/tables?evidence=walkthrough-20261217-221823","status":200,"flags":"-","upstream":"172.19.0.5:15001"}
+sidecar-1  | {"status":200,"path":"/api/tables?evidence=walkthrough-20261217-221823","upstream":"127.0.0.1:8000","flags":"-","request_id":"3a6aada2-4d7c-481d-ac67-efa329d9cb91","duration_ms":165}

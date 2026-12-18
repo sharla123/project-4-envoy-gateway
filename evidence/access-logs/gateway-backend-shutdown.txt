@@ -1,0 +1,13 @@
+﻿Services still running
+gateway
+sidecar
+sidecar2
+
+Gateway response
+HTTP/1.1 503 Service Unavailable
+content-length: 114
+content-type: text/plain
+date: Fri, 18 Dec 2026 03:29:55 GMT
+server: envoy
+
+upstream connect error or disconnect/reset before headers. retried and the latest reset reason: connection timeout

@@ -1,0 +1,13 @@
+﻿Sidecar-only request on port 15001
+HTTP/1.1 200 OK
+date: Fri, 18 Dec 2026 03:27:08 GMT
+server: envoy
+content-length: 449
+content-type: application/json
+x-backend-instance: instance-1
+x-envoy-upstream-service-time: 49
+
+{"tables":["analytics_average_discount","analytics_category_performance","analytics_city_revenue","analytics_customer_summary","analytics_customer_types","analytics_daily_sales","analytics_inventory_status","analytics_monthly_sales","analytics_order_status","analytics_payment_methods","analytics_product_summary","analytics_revenue_by_customer_type","analytics_top_categories","analytics_top_customers","customers","etl_audit","orders","products"]}
+
+Direct request to 192.168.1.196:8000
+curl: (7) Failed to connect to 192.168.1.196:8000 after 2023 ms: Could not connect to server
